@@ -1,0 +1,26 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- local models (never commit these) ---
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+models/
+
+# --- Node / Pages build ---
+node_modules/
+.jekyll-cache/
+.jekyll-metadata
+_site/
+
+# --- editors / OS ---
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

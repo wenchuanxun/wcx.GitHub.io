@@ -1,37 +1,23 @@
-## Welcome to GitHub Pages
+# AMD APU + Windows 本地 AI 开发起步手册
 
-You can use the [editor on GitHub](https://github.com/wenchuanxun/wcx.GitHub.io/edit/gh-pages/index.md) to maintain and preview the content for your website in Markdown files.
+这是一个聚焦 **AMD 锐龙 APU（核显）+ Windows** 平台的知识库。第一站：不花钱把本地大模型跑起来。
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## 从这里开始
 
-### Markdown
+1. **[环境准备](docs/01-apu-windows-setup.md)** — 驱动、内存分配（UMA）、NPU、页面文件
+2. **[本地跑大模型](docs/02-llm-inference.md)** — LM Studio / Ollama / llama.cpp 三条路线
+3. **[模型选型](docs/03-model-guide.md)** — 你的内存能装下什么，量化怎么选
+4. **[Python GPU 入门](docs/04-python-directml.md)** — torch-directml / ONNX Runtime
+5. **[进阶 ROCm](docs/05-rocm-linux.md)** — Ubuntu 双系统 + PyTorch（核显 override）
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## 一句话入门
 
-```markdown
-Syntax highlighted code block
+核显没有独立显存 → **内存就是显存，带宽就是速度** → Windows 上用 **Vulkan 后端**（llama.cpp / LM Studio）跑 **Q4 量化** 的 GGUF 模型，16GB 内存从 7B 级起步，32GB 可玩 30B MoE。
 
-# Header 1
-## Header 2
-### Header 3
+## 仓库结构
 
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
 ```
-
-For more details see [Basic writing and formatting syntax](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/wenchuanxun/wcx.GitHub.io/settings/pages). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://docs.github.com/categories/github-pages-basics/) or [contact support](https://support.github.com/contact) and we’ll help you sort it out.
+docs/       五篇递进式文档（上表）
+scripts/    check_env.ps1 环境自检 · setup_ollama.ps1 一键装 Ollama
+examples/   chat_cli.py 零依赖的 Ollama 聊天客户端
+```
